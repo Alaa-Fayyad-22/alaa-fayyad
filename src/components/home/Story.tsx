@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { experiences } from '../../data/portfolio';
 import styles from './home.module.css';
 import { cx } from '../workspace/cx';
+import { useIdleEffect } from './afterIdle';
 
 const ROLL_HALF_MS = 230;
 
@@ -70,7 +71,9 @@ export default function Story() {
     );
   };
 
-  useEffect(() => {
+  // The first item is active at load; the observer only matters once the
+  // visitor scrolls, so it is created after load + idle.
+  useIdleEffect(() => {
     const list = listRef.current;
     if (!list || typeof IntersectionObserver === 'undefined') return;
     const nodes = Array.from(list.children);

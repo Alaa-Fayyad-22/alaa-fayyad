@@ -5,6 +5,7 @@ import { smoothScrollTo } from '../../lib/scroll';
 import { logEvent } from '../../lib/track';
 import styles from './home.module.css';
 import { cx } from '../workspace/cx';
+import { afterIdle } from './afterIdle';
 
 const AUTO_MS = 3200;
 // Half of the 0.45s flap: the text swaps while the card face is edge-on.
@@ -21,6 +22,9 @@ export default function Hero() {
   const [index, setIndex] = useState(0);
   const [flipping, setFlipping] = useState(false);
   const [paused, setPaused] = useState(false);
+  // The auto-flip timer is armed only after load + idle: nothing flips in the
+  // first 3.2s anyway, and the timer must not compete with hydration.
+  const [armed, setArmed] = useState(false);
   const swapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const flip = useCallback(
@@ -39,11 +43,13 @@ export default function Hero() {
     [roles.length],
   );
 
+  useEffect(() => afterIdle(() => setArmed(true)), []);
+
   useEffect(() => {
-    if (paused) return;
+    if (paused || !armed) return;
     const id = setInterval(() => flip(false), AUTO_MS);
     return () => clearInterval(id);
-  }, [paused, flip]);
+  }, [paused, armed, flip]);
 
   useEffect(() => () => {
     if (swapTimer.current) clearTimeout(swapTimer.current);
@@ -69,6 +75,8 @@ export default function Hero() {
         <div className={styles.heroCopy}>
           {/* <span className={cx(styles.eyebrow, styles.eyebrowLive)}>{t.home.hero.eyebrow}</span> */}
           <h1 className={styles.heroTitle}>
+            {/* Full name + role for search engines and screen readers; the visible text is unchanged. */}
+            <span className={styles.srOnly}>{t.home.hero.srTitle}</span>
             <span>{t.home.hero.greeting}</span>
             <br />
             <span className={styles.dim}>{t.home.hero.build}</span>

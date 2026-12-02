@@ -43,9 +43,11 @@ export default function Classic() {
         <meta name="description" content={SITE_DESCRIPTION} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="author" content={SITE_NAME} />
-        <meta name="robots" content="index, follow" />
+        {/* Same content as "/" in an older design: keep it out of the index,
+            let crawlers follow its links, and point the canonical at the homepage. */}
+        <meta name="robots" content="noindex, follow" />
         <meta name="theme-color" content="#101418" />
-        <link rel="canonical" href={`${SITE_URL}/classic`} />
+        <link rel="canonical" href={SITE_URL} />
         <link rel="icon" href="/favicon.png" style={{ borderRadius: '100%' }} />
         <link rel="apple-touch-icon" href="/favicon.png" />
         <link rel="manifest" href="/manifest.json" />
@@ -53,7 +55,7 @@ export default function Classic() {
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={SITE_NAME} />
-        <meta property="og:url" content={`${SITE_URL}/classic`} />
+        <meta property="og:url" content={SITE_URL} />
         <meta property="og:title" content={SITE_TITLE} />
         <meta property="og:description" content={SITE_DESCRIPTION} />
         <meta property="og:locale" content={isRTL ? 'ar_AR' : 'en_US'} />

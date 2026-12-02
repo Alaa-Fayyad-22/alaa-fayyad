@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from '../../hooks/useTranslation';
 import styles from './home.module.css';
 import { useDocumentLocale } from './useDocumentLocale';
-import Loader from './Loader';
 import LampCord from './LampCord';
 import TopNav from './TopNav';
 import Hero from './Hero';
@@ -12,10 +11,10 @@ import ContactSection from './ContactSection';
 import HomeFooter from './HomeFooter';
 
 /**
- * The redesigned homepage ("/"). The page is fully server-rendered; the loader
- * is an overlay that only appears after hydration, and `data-ready` (set on
- * mount) is what arms the scroll-reveal hiding in the stylesheet, so nothing
- * stays invisible if JS never runs.
+ * The redesigned homepage ("/"). The page is fully server-rendered and the hero
+ * is visible from the first paint; `data-ready` (set on mount) is what arms
+ * the scroll-reveal hiding in the stylesheet, so nothing stays invisible if JS
+ * never runs.
  */
 export default function HomePage() {
   const { isRTL, locale } = useTranslation();
@@ -31,7 +30,6 @@ export default function HomePage() {
       data-lang={locale}
       data-ready={ready ? 'true' : undefined}
     >
-      <Loader />
       <LampCord />
       <TopNav />
       <main>

@@ -4,6 +4,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { logEvent } from '../../lib/track';
 import styles from './home.module.css';
 import { cx } from '../workspace/cx';
+import { afterIdle } from './afterIdle';
 
 /*
  * Lamp pull-cord, fixed top-right, that flips light/dark.
@@ -17,8 +18,10 @@ import { cx } from '../workspace/cx';
  *
  * Performance contract: the simulation lives entirely in closure variables +
  * requestAnimationFrame and writes straight to the DOM (path `d`, transforms).
- * React state is NEVER touched per frame. The loop sleeps when everything is
- * still and wakes on pointerdown.
+ * React state is NEVER touched per frame. The loop does NOT run on mount: the
+ * rope is drawn once at rest, and the loop starts on the first pointerdown /
+ * keyboard tug. The small idle sway is started only after load + idle, and not
+ * at all on touch / narrow screens. The loop sleeps when everything is still.
  *
  * Theme: the preference goes through the shared useTheme hook (same
  * localStorage key + <html data-theme> as /classic and the no-flash script in
@@ -96,9 +99,11 @@ export default function LampCord() {
     const html = document.documentElement;
     let reduce = false;
     let mobile: MediaQueryList | null = null;
+    let coarse = false;
     try {
       reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       mobile = window.matchMedia('(max-width: 900px)');
+      coarse = window.matchMedia('(pointer: coarse)').matches;
     } catch {
       /* matchMedia unavailable — desktop rope, animations on */
     }
@@ -354,9 +359,16 @@ export default function LampCord() {
         acc -= STEP;
       }
       draw();
-      // sleep once everything is still (saves battery)
+      // Sleep once everything is still (saves battery). Measured as how far the
+      // points ACTUALLY moved since the last frame — not px - ox: the cord
+      // friction (CD) nudges ox[N] every step, so at rest the bead keeps a
+      // constant px - ox of ~0.07 and the loop used to never sleep.
       let motion = Math.abs(vExt) + Math.abs(ext);
-      for (let k = 1; k <= N; k++) motion += Math.abs(px[k] - ox[k]) + Math.abs(py[k] - oy[k]);
+      for (let k = 1; k <= N; k++) {
+        motion += Math.abs(px[k] - lastX[k]) + Math.abs(py[k] - lastY[k]);
+        lastX[k] = px[k];
+        lastY[k] = py[k];
+      }
       calm = !dragging && !tug && motion < 0.05 ? calm + 1 : 0;
       if (calm > 30) {
         raf = 0;
@@ -364,11 +376,19 @@ export default function LampCord() {
       }
       raf = requestAnimationFrame(frame);
     };
+    // Positions at the previous drawn frame, for the sleep check above.
+    const lastX = px.slice();
+    const lastY = py.slice();
+
     const wake = () => {
       if (raf) return;
       last = performance.now();
       acc = 0;
       calm = 0;
+      for (let k = 0; k <= N; k++) {
+        lastX[k] = px[k];
+        lastY[k] = py[k];
+      }
       raf = requestAnimationFrame(frame);
     };
 
@@ -437,12 +457,19 @@ export default function LampCord() {
     handle.addEventListener('click', onClick);
     mobile?.addEventListener?.('change', onBreakpoint);
 
+    // Rest pose, drawn once. No loop runs until something moves the cord.
     draw();
-    // tiny idle sway so it looks hung, not drawn
-    ox[N] = px[N] - 1.2;
-    wake();
+    // Tiny idle sway so it looks hung, not drawn — a nicety, so it waits until
+    // the page has loaded and the main thread is idle, and is skipped where
+    // nobody hovers a cursor near it (touch / narrow screens).
+    const cancelSway = afterIdle(() => {
+      if (coarse || (mobile && mobile.matches) || raf || dragging || tug) return;
+      ox[N] = px[N] - 1.2;
+      wake();
+    });
 
     return () => {
+      cancelSway();
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
       if (swapRaf) cancelAnimationFrame(swapRaf);

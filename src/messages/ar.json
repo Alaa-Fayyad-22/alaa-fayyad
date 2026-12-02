@@ -213,21 +213,6 @@
     }
   },
   "home": {
-    "loader": {
-      "brand": "علاء فياض",
-      "brandSuffix": "· Portfolio",
-      "tagline": "Full-stack · UI/UX · EN / عربي",
-      "name": "علاء فياض",
-      "cmd": "$ npm run portfolio",
-      "compiling": "جاري تجميع الأعمال",
-      "greeting": "مرحباً · Hello",
-      "lines": [
-        "✓ compiled about.tsx",
-        "✓ compiled skills.json",
-        "✓ compiled projects/",
-        "✓ ready in 1.4s"
-      ]
-    },
     "nav": {
       "brand": "علاء فياض",
       "ariaMain": "الرئيسية",
@@ -245,6 +230,7 @@
     },
     "hero": {
       "eyebrow": "متاح للعمل · عن بُعد من بيروت",
+      "srTitle": "علاء فياض — مطوّر Full-stack في بيروت، لبنان. ",
       "greeting": "أهلاً، أنا علاء.",
       "build": "أبني كـ",
       "roles": [

@@ -95,6 +95,20 @@
   font-family: var(--font-mono), 'JetBrains Mono', monospace;
 }
 
+/* Visually hidden, still read by screen readers and search engines. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 .wrap {
   max-width: 1280px;
   margin: 0 auto;
@@ -128,135 +142,11 @@
   pointer-events: none;
 }
 
-/* ===== Loader ===== */
-.loader {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: #161413;
-  color: #ece7e1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  transition: opacity 0.6s ease, visibility 0.6s;
-}
-.loaderDone {
-  opacity: 0;
-  visibility: hidden;
-}
-/* Set on <html> by the inline script in pages/index.tsx before first paint. */
-:global(html[data-home-loaded]) .loader {
-  display: none;
-}
-.loaderTop {
-  display: flex;
-  justify-content: space-between;
-  padding: 32px 48px;
-  font-size: 14px;
-}
-.loaderDim {
-  font-weight: 400;
-  color: #a39b92;
-}
-.loaderMid {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 0 24px;
-}
-.pill {
-  width: 420px;
-  max-width: 100%;
-  padding: 20px 28px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(236, 231, 225, 0.12);
-  font-weight: 600;
-}
-.pillCmd {
-  background: rgba(94, 196, 182, 0.1);
-  border-color: rgba(94, 196, 182, 0.25);
-  color: #9adcd2;
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 15px;
-}
-.caret {
-  display: inline-block;
-  width: 9px;
-  height: 17px;
-  margin-inline-start: 6px;
-  vertical-align: -3px;
-  background: currentColor;
-  animation: blink 1s steps(1) infinite;
-}
+/* Blinking caret (hero code editor). */
 @keyframes blink {
   50% {
     opacity: 0;
   }
-}
-.log {
-  width: 420px;
-  max-width: 100%;
-  padding: 6px 28px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font: 400 13px var(--font-mono), 'JetBrains Mono', monospace;
-  color: #a39b92;
-  min-height: 80px;
-  direction: ltr;
-  text-align: left;
-}
-.log span {
-  animation: fadeUp 0.3s ease both;
-}
-.loaderBottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 0 48px 44px;
-}
-.loaderKicker {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  color: #a39b92;
-}
-.counter {
-  display: block;
-  font-size: clamp(96px, 16vw, 180px);
-  font-weight: 800;
-  line-height: 0.85;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
-  direction: ltr;
-}
-.loaderRight {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-}
-.loaderHello {
-  font-size: 13px;
-  color: #a39b92;
-}
-.bar {
-  width: 220px;
-  height: 2px;
-  background: rgba(236, 231, 225, 0.15);
-}
-.barFill {
-  display: block;
-  height: 2px;
-  width: 0;
-  background: #c8794a;
-  transition: width 0.1s linear;
 }
 
 /* ===== Nav ===== */
@@ -1203,11 +1093,35 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  opacity: 0.3;
-  transition: opacity 0.5s;
+  /* Inactive items are dimmed per part instead of one opacity: 0.3 on the whole
+     item (that left their text at ~1.6:1). Each value is the faintest that still
+     passes WCAG AA against the page background: 3:1 for the large bold title,
+     4.5:1 for the small text, which is drawn in --text while dimmed so it can fade
+     further than --muted could. Light-theme values are set below. */
+  --tl-dim-lg: 0.4;
+  --tl-dim-sm: 0.53;
 }
-.tlOn {
-  opacity: 1;
+:global([data-theme='light']) .tlItem {
+  --tl-dim-lg: 0.5;
+  --tl-dim-sm: 0.64;
+}
+.tlItem > *,
+.tlItem .chips span {
+  transition: opacity 0.5s, color 0.5s, border-color 0.5s;
+}
+.tlItem:not(.tlOn) .tlTitle {
+  opacity: var(--tl-dim-lg);
+}
+.tlItem:not(.tlOn) :is(.period, .tlCo, .tlList, .chips) {
+  color: var(--text);
+  opacity: var(--tl-dim-sm);
+}
+/* The dot and the chip outlines aren't text: they keep the original 0.3 fade. */
+.tlItem:not(.tlOn)::before {
+  opacity: 0.3;
+}
+.tlItem:not(.tlOn) .chips span {
+  border-color: color-mix(in srgb, var(--line) 46%, transparent);
 }
 .tlItem::before {
   content: '';
@@ -1768,20 +1682,6 @@
   }
   .cordHint {
     display: none;
-  }
-  /* loader */
-  .loaderTop {
-    padding: 22px 20px;
-    font-size: 13px;
-  }
-  .loaderTop > span:last-child {
-    display: none;
-  }
-  .loaderBottom {
-    padding: 0 20px 28px;
-  }
-  .bar {
-    width: 120px;
   }
   /* hero */
   .heroMain {

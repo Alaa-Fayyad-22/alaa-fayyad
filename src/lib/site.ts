@@ -12,12 +12,18 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://alaafayyad
 export const absoluteUrl = (path = '/') => `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
 
 export const SITE_NAME = 'Alaa Fayyad';
-export const SITE_TITLE = 'Alaa Fayyad | Full Stack Developer & UI/UX Designer';
+export const SITE_TITLE = 'Alaa Fayyad — Full-Stack Developer in Beirut, Lebanon';
 
+// Kept under 160 characters so search results don't truncate it.
 export const SITE_DESCRIPTION =
-  'Portfolio of Alaa Fayyad, a full stack developer and UI/UX designer based in Beirut, Lebanon. ' +
-  'Building bilingual (English/Arabic, full RTL) web applications with React, Next.js, TypeScript, ' +
-  'Python and Node.js — including Fattoura, an AI receipt-splitting app, and Happidoo, a Supabase-backed booking platform.';
+  'Full-stack developer in Beirut building web apps, REST APIs, integrations and automation ' +
+  'with Next.js, Python and C#. Available for freelance work.';
+
+/**
+ * Date the site's indexable content last changed (YYYY-MM-DD). Used as the
+ * sitemap's <lastmod>; bump it by hand when page content changes.
+ */
+export const SITE_UPDATED = '2026-12-02';
 
 /** OG/Twitter share image. Dimensions are the real intrinsic size of the file. */
 export const OG_IMAGE = {
@@ -28,7 +34,8 @@ export const OG_IMAGE = {
 } as const;
 
 export const AUTHOR_EMAIL = 'alaafayyadp1@gmail.com';
-export const AUTHOR_LOCATION = { city: 'Beirut', country: 'Lebanon' } as const;
+/** country is the ISO 3166-1 alpha-2 code, as schema.org recommends for addressCountry. */
+export const AUTHOR_LOCATION = { city: 'Beirut', country: 'LB' } as const;
 // Only profiles that are actually linked from the site. (The Instagram entry in
 // Contact.tsx is commented out, so it is deliberately not claimed here.)
 export const AUTHOR_GITHUB = 'https://github.com/Alaa-Fayyad-22';

@@ -28,8 +28,6 @@ beforeEach(() => {
     value: { getItem: jest.fn(() => null), setItem: jest.fn() },
     writable: true,
   });
-  // Skip the first-visit loader overlay — it is covered by its own flag.
-  window.sessionStorage.setItem('home-loaded', '1');
 });
 
 const workSection = (container: HTMLElement) => container.querySelector('#work') as HTMLElement;
@@ -45,26 +43,18 @@ describe('HomePage', () => {
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
   });
 
-  it('shows the loader overlay only on the first visit of a session', () => {
-    window.sessionStorage.removeItem('home-loaded');
-    const first = render(<HomePage />);
-    expect(screen.getByText('COMPILING THE WORK')).toBeInTheDocument();
-    first.unmount();
-
-    render(<HomePage />);
-    expect(screen.queryByText('COMPILING THE WORK')).not.toBeInTheDocument();
-  });
-
-  it('renders the loader into the server HTML (no flash), flagged for the pre-paint gate', () => {
-    window.sessionStorage.removeItem('home-loaded');
+  it('server-renders the hero with no overlay or scroll lock in front of it', () => {
     // react-dom/server needs TextEncoder, which the jsdom environment lacks.
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     (globalThis as any).TextEncoder ??= require('util').TextEncoder;
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { renderToString } = require('react-dom/server');
     const html: string = renderToString(<HomePage />);
-    expect(html).toContain('COMPILING THE WORK');
-    expect(html).toContain('data-home-loader');
+    expect(html).toContain('<h1');
+    expect(html).toContain('Hi, I&#x27;m Alaa.');
+    expect(html).not.toContain('COMPILING THE WORK');
+    render(<HomePage />);
+    expect(document.body.style.overflow).toBe('');
   });
 
   it('builds each arch from two leaves with edge, hinges and knob, plus a plaque and floor spill', () => {

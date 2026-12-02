@@ -213,21 +213,6 @@
     }
   },
   "home": {
-    "loader": {
-      "brand": "Alaa Fayyad",
-      "brandSuffix": "· Portfolio",
-      "tagline": "Full-stack · UI/UX · EN / عربي",
-      "name": "Alaa Fayyad",
-      "cmd": "$ npm run portfolio",
-      "compiling": "COMPILING THE WORK",
-      "greeting": "مرحباً · Hello",
-      "lines": [
-        "✓ compiled about.tsx",
-        "✓ compiled skills.json",
-        "✓ compiled projects/",
-        "✓ ready in 1.4s"
-      ]
-    },
     "nav": {
       "brand": "Alaa Fayyad",
       "ariaMain": "Main",
@@ -245,6 +230,7 @@
     },
     "hero": {
       "eyebrow": "Available for work · Remote from Beirut",
+      "srTitle": "Alaa Fayyad — full-stack developer in Beirut, Lebanon. ",
       "greeting": "Hi, I'm Alaa.",
       "build": "I build as a",
       "roles": [

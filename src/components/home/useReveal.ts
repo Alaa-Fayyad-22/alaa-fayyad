@@ -1,15 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { useIdleEffect } from './afterIdle';
 
 /**
  * One-shot scroll reveal. Returns a ref to attach and whether the element has
  * entered the viewport yet. Falls back to "shown" where IntersectionObserver
- * is missing so content is never stuck invisible.
+ * is missing so content is never stuck invisible. The observer is created
+ * after load + idle (it's not needed to paint the page).
  */
 export function useReveal<T extends HTMLElement>(threshold = 0.15) {
   const ref = useRef<T>(null);
   const [shown, setShown] = useState(false);
 
-  useEffect(() => {
+  useIdleEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (typeof IntersectionObserver === 'undefined') {

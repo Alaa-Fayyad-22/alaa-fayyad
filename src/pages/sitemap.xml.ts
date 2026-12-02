@@ -1,15 +1,22 @@
 import type { GetServerSideProps } from 'next';
-import { SITE_URL } from '../lib/site';
+import { SITE_URL, SITE_UPDATED } from '../lib/site';
 
-// Two real documents: `/` (the IDE-workspace homepage) and `/classic` (the
-// preserved terminal design). Section fragments (#about, #projects, …) are not
-// separate documents and must not be listed. Both locales are served from each
-// URL, so they are declared as xhtml alternates rather than extra <url> entries.
+// Only indexable documents are listed: `/` and `/work/websites`. Left out on
+// purpose: `/classic` and `/vs` (older designs of the homepage, noindex with a
+// canonical/noindex of their own) and `/work/apis`, `/work/automation` (empty
+// rooms, noindex until they have content). Section fragments (#work, #story, …)
+// are not separate documents. Arabic is a client-side toggle on the same URL, not
+// a separate page, so only en + x-default alternates are declared; add an "ar"
+// alternate once Arabic has its own URL.
+const PAGES: { path: string; priority: string }[] = [
+  { path: '/', priority: '1.0' },
+  { path: '/work/websites', priority: '0.8' },
+];
+
 function body(lastmod: string) {
   const page = (path: string, priority: string) => `  <url>
     <loc>${SITE_URL}${path}</loc>
     <xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}${path}" />
-    <xhtml:link rel="alternate" hreflang="ar" href="${SITE_URL}${path}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${path}" />
     <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
@@ -19,18 +26,16 @@ function body(lastmod: string) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${page('/', '1.0')}
-${page('/classic', '0.7')}
+${PAGES.map((p) => page(p.path, p.priority)).join('\n')}
 </urlset>
 `;
 }
 
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
-  const lastmod = new Date().toISOString().split('T')[0];
-
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate');
-  res.write(body(lastmod));
+  // A real "content last changed" date, not the request date.
+  res.write(body(SITE_UPDATED));
   res.end();
   return { props: {} };
 };

@@ -4,7 +4,10 @@ import { smoothScrollTo } from '../../lib/scroll';
 import Legal from '../site/Legal';
 import styles from './home.module.css';
 import { cx } from '../workspace/cx';
-import { useBeirutClock } from './useBeirutClock';
+import BeirutClockText from './BeirutClockText';
+
+// Stable identity so the memoized clock isn't re-rendered by the footer.
+const FOOTER_TIME_STYLE = { color: 'var(--text)' } as const;
 
 /**
  * Four-column footer. Privacy / Terms are the existing <Legal/> modals (their
@@ -12,7 +15,6 @@ import { useBeirutClock } from './useBeirutClock';
  */
 export default function HomeFooter({ onHome = true }: { onHome?: boolean }) {
   const { t } = useTranslation();
-  const { time } = useBeirutClock();
   const f = t.home.footer;
   const year = new Date().getFullYear();
 
@@ -45,7 +47,7 @@ export default function HomeFooter({ onHome = true }: { onHome?: boolean }) {
           <span>{f.available}</span>
           <span>{f.remote}</span>
           <span>
-            {f.city} · <b className={styles.mono} style={{ color: 'var(--text)' }}>{time}</b>
+            {f.city} · <BeirutClockText timeClassName={styles.mono} timeStyle={FOOTER_TIME_STYLE} />
           </span>
         </div>
       </div>

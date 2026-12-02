@@ -10,13 +10,6 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
  * Homepage — the redesign (components/home). The IDE-workspace design that used
  * to live here is now at `/vs`; the terminal-style design is still `/classic`.
  */
-// Runs in <head>, before first paint. If the loader should not play (already
-// seen this session, or reduced motion) it flags <html>, and the stylesheet
-// hides the server-rendered loader from that flag, so it never flashes.
-const LOADER_GATE = `(function(){try{var d=document.documentElement,s=false;try{s=!!sessionStorage.getItem('home-loaded')}catch(e){}if(s||matchMedia('(prefers-reduced-motion: reduce)').matches)d.setAttribute('data-home-loaded','')}catch(e){}})();`;
-// No JS = the loader could never finish, so hide it.
-const LOADER_NOSCRIPT = '<style>[data-home-loader]{display:none!important}</style>';
-
 export default function Home() {
   const { isRTL } = useTranslation();
 
@@ -29,8 +22,6 @@ export default function Home() {
         <meta name="author" content={SITE_NAME} />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#161413" />
-        <script dangerouslySetInnerHTML={{ __html: LOADER_GATE }} />
-        <noscript dangerouslySetInnerHTML={{ __html: LOADER_NOSCRIPT }} />
         <link rel="canonical" href={SITE_URL} />
         <link rel="icon" href="/favicon.png" style={{ borderRadius: '100%' }} />
         <link rel="apple-touch-icon" href="/favicon.png" />

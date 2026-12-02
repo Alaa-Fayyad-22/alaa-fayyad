@@ -5,7 +5,8 @@ import { smoothScrollTo } from '../../lib/scroll';
 import { logEvent } from '../../lib/track';
 import styles from './home.module.css';
 import { cx } from '../workspace/cx';
-import { useBeirutClock } from './useBeirutClock';
+import BeirutClockText from './BeirutClockText';
+import { useIdleEffect } from './afterIdle';
 
 const SECTIONS = ['home', 'work', 'story', 'contact'] as const;
 type SectionId = (typeof SECTIONS)[number];
@@ -17,7 +18,6 @@ type SectionId = (typeof SECTIONS)[number];
  */
 export default function TopNav({ onHome = true }: { onHome?: boolean }) {
   const { t, locale, toggleLocale } = useTranslation();
-  const { time, date } = useBeirutClock();
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<SectionId>('home');
 
@@ -29,7 +29,8 @@ export default function TopNav({ onHome = true }: { onHome?: boolean }) {
   }, []);
 
   // Scroll-spy: the section crossing a thin band at mid-viewport is active.
-  useEffect(() => {
+  // Not needed for first paint ("home" is active at load), so it starts after idle.
+  useIdleEffect(() => {
     if (!onHome || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(
       (entries) => {
@@ -86,8 +87,7 @@ export default function TopNav({ onHome = true }: { onHome?: boolean }) {
         <div className={styles.right}>
           <div className={styles.clock}>
             <span className={styles.clockMuted}>{t.home.nav.city}</span>
-            <b>{time}</b>
-            <span className={cx(styles.clockMuted, styles.clockDate)}>{date}</span>
+            <BeirutClockText dateClassName={cx(styles.clockMuted, styles.clockDate)} />
           </div>
           <button type="button" className={styles.lang} onClick={onToggleLocale} aria-label={t.home.nav.langAria}>
             {t.home.nav.langLabel}
