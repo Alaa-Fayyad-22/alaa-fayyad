@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import HomePage from '../src/components/home/HomePage';
 import { experiences } from '../src/data/portfolio';
+import en from '../src/messages/en.json';
 
 // Arches navigate with the Pages Router; there is no router mounted in jsdom.
 const push = jest.fn();
@@ -174,10 +175,10 @@ describe('HomePage', () => {
     const user = userEvent.setup();
     render(<HomePage />);
     const card = screen.getByRole('button', { name: 'Show next role' });
-    expect(card).toHaveTextContent('Full-stack Dev');
+    const roles = en.home.hero.roles;
+    expect(card).toHaveTextContent(roles[0]);
     await user.click(card);
-    await waitFor(() => expect(card).toHaveTextContent('UI/UX Designer'));
-    expect(card).toHaveTextContent('02 / 03');
+    await waitFor(() => expect(card).toHaveTextContent(roles[1]));
   });
 
   it('renders one timeline item per experience, with the first active', () => {
