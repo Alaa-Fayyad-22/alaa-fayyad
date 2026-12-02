@@ -68,7 +68,7 @@ describe('HomePage', () => {
 
   it('builds each arch from two leaves with edge, hinges and knob, plus a plaque and floor spill', () => {
     const { container } = render(<HomePage />);
-    const arch = workSection(container).querySelector('a[href="/work/backend"]') as HTMLElement;
+    const arch = workSection(container).querySelector('a[href="/work/automation"]') as HTMLElement;
     // CSS modules are mocked to {} in jest, so assert on structure, not classes.
     const frame = arch.firstElementChild as HTMLElement;
     const inside = frame.firstElementChild as HTMLElement;
@@ -79,7 +79,7 @@ describe('HomePage', () => {
       // edge, two hinges, knob
       expect(leaf.children).toHaveLength(4);
     }
-    expect(plaque).toHaveTextContent('BACKEND & DATA');
+    expect(plaque).toHaveTextContent('AUTOMATION');
     // .spill sits in .frame AFTER .inside; the sign is a sibling of the leaves
     expect(frame.children).toHaveLength(2);
     expect(frame.lastElementChild).toHaveAttribute('aria-hidden', 'true');
@@ -110,17 +110,17 @@ describe('HomePage', () => {
     }
   });
 
-  it('links the three arches to /work/frontend, /work/design and /work/backend', () => {
+  it('links the three arches to /work/apis, /work/websites and /work/automation', () => {
     const { container } = render(<HomePage />);
     const hrefs = Array.from(workSection(container).querySelectorAll('a')).map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(['/work/frontend', '/work/design', '/work/backend']);
+    expect(hrefs).toEqual(['/work/apis', '/work/websites', '/work/automation']);
   });
 
   it('plays the door animation, then navigates on a plain click', async () => {
     jest.useFakeTimers();
     try {
       const { container } = render(<HomePage />);
-      const link = workSection(container).querySelector('a[href="/work/design"]') as HTMLElement;
+      const link = workSection(container).querySelector('a[href="/work/websites"]') as HTMLElement;
       fireEvent.click(link);
       expect(push).not.toHaveBeenCalled();
       expect(link).toHaveAttribute('data-entering', 'true');
@@ -132,7 +132,7 @@ describe('HomePage', () => {
       act(() => {
         jest.advanceTimersByTime(200);
       });
-      expect(push).toHaveBeenCalledWith('/work/design');
+      expect(push).toHaveBeenCalledWith('/work/websites');
     } finally {
       jest.useRealTimers();
     }
@@ -140,7 +140,7 @@ describe('HomePage', () => {
 
   it('does not hijack modified clicks', () => {
     const { container } = render(<HomePage />);
-    const link = workSection(container).querySelector('a[href="/work/frontend"]') as HTMLElement;
+    const link = workSection(container).querySelector('a[href="/work/apis"]') as HTMLElement;
     // React's handler runs first; record whether it called preventDefault, then
     // cancel the click ourselves so jsdom does not try to navigate.
     const prevented: boolean[] = [];

@@ -5,9 +5,10 @@ import { useTranslation } from '../../hooks/useTranslation';
 import { SITE_URL, SITE_NAME } from '../../lib/site';
 
 /**
- * /work/frontend, /work/design, /work/backend — the rooms behind the homepage
+ * /work/apis, /work/websites, /work/automation — the rooms behind the homepage
  * arches. Intentionally empty for now, so they stay out of the index. Any
- * other slug 404s (fallback: false).
+ * other slug 404s (fallback: false); the old frontend/design/backend slugs are
+ * permanently redirected in next.config.js.
  */
 export default function Work({ slug }: { slug: WorkSlug }) {
   const { t } = useTranslation();

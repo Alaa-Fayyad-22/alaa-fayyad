@@ -1,4 +1,28 @@
-export const projects = [
+export type Project = {
+  id: number;
+  title: string;
+  titleAr: string;
+  description: string;
+  descriptionAr: string;
+  image: string;
+  imageAlt: string;
+  imageAltAr: string;
+  tags: string[];
+  category: string;
+  live: string;
+  github: string;
+  featured: boolean;
+  color: string;
+  /** Optional, shown on /work/websites only when set. */
+  year?: string;
+  /** What I personally built on this project. */
+  built?: string;
+  builtAr?: string;
+  /** Domain shown in the browser-frame mockup; falls back to the live URL's hostname. */
+  liveLabel?: string;
+};
+
+export const projects: Project[] = [
   {
   id: 3,
   title: "Fattoura",
@@ -37,7 +61,7 @@ export const projects = [
   titleAr: "هابيدو",
   description: "Full-stack site where customers browse and book inflatable rentals — a catalog and photo gallery, a quote-based booking flow with tiered package discounts, and one-tap WhatsApp leads. Owners manage their own inventory through a Supabase-backed admin.",
   descriptionAr: "موقع متكامل يتيح للعملاء تصفّح وحجز الألعاب النطّاطة — كتالوج ومعرض صور، ونظام حجز عبر طلب عرض سعر مع خصومات حسب الباقة، وتواصل فوري عبر واتساب. يدير المالكون مخزونهم بأنفسهم عبر لوحة تحكم مبنية على Supabase.",
-  image: "/happidoo.png",
+  image: "/happidoo-v3.png",
   imageAlt: "Happidoo home page, showing the inflatable rental catalog with booking options.",
   imageAltAr: "الصفحة الرئيسية لموقع هابيدو، تعرض كتالوج الألعاب النطّاطة مع خيارات الحجز.",
   tags: ["Next.js", "Tailwind CSS", "Supabase"],
@@ -46,26 +70,39 @@ export const projects = [
   github: "https://github.com/Alaa-Fayyad-22/happidoo",
   featured: true,
   color: "from-violet-500 to-purple-600"
-},
-{
-  id: 2,
-  title: "Developer Portfolio",
-  titleAr: "الموقع الشخصي",
-  description: "The site you're on. A bilingual (English + Arabic, full RTL) single-page portfolio with a custom design-token system, scroll-reveal animations, and a data-driven structure — designed and built from scratch.",
-  descriptionAr: "الموقع الذي تتصفّحه الآن. موقع شخصي ثنائي اللغة (إنجليزي وعربي مع دعم كامل للكتابة من اليمين إلى اليسار) مبني بنظام تصميم مخصّص وحركات ظهور سلسة وبنية معتمدة على البيانات — صُمّم وطُوّر من الصفر.",
-  image: "/portfolio_screen.png",
-  imageAlt: "This portfolio site, showing the terminal-style hero section on a dark background.",
-  imageAltAr: "هذا الموقع الشخصي، ويظهر فيه قسم البداية بأسلوب الطرفية على خلفية داكنة.",
-  tags: ["React", "TypeScript", "i18n / RTL"],
-  category: "web",
-  live: "https://alaafayyad.vercel.app",
-  github: "https://github.com/Alaa-Fayyad-22/alaa-fayyad",
-  featured: true,
-  color: "from-blue-500 to-cyan-500"
 }
+// {
+//   id: 2,
+//   title: "Developer Portfolio",
+//   titleAr: "الموقع الشخصي",
+//   description: "The site you're on. A bilingual (English + Arabic, full RTL) single-page portfolio with a custom design-token system, scroll-reveal animations, and a data-driven structure — designed and built from scratch.",
+//   descriptionAr: "الموقع الذي تتصفّحه الآن. موقع شخصي ثنائي اللغة (إنجليزي وعربي مع دعم كامل للكتابة من اليمين إلى اليسار) مبني بنظام تصميم مخصّص وحركات ظهور سلسة وبنية معتمدة على البيانات — صُمّم وطُوّر من الصفر.",
+//   image: "/portfolio_screen.png",
+//   imageAlt: "This portfolio site, showing the terminal-style hero section on a dark background.",
+//   imageAltAr: "هذا الموقع الشخصي، ويظهر فيه قسم البداية بأسلوب الطرفية على خلفية داكنة.",
+//   tags: ["React", "TypeScript", "i18n / RTL"],
+//   category: "web",
+//   live: "https://alaafayyad.vercel.app",
+//   github: "https://github.com/Alaa-Fayyad-22/alaa-fayyad",
+//   featured: true,
+//   color: "from-blue-500 to-cyan-500"
+// }
 ];
 
 export const experiences = [
+
+  {
+    role: "Web Developer & UI/UX Designer",
+    roleAr: "مطوّر ومصمم UI/UX",
+    company: "Freelance",
+    companyAr: "عمل حر",
+    period: "January 2025 – Present",
+    periodAr: "يناير 2025 – حتى الآن",
+    description: "Independently designed and developed full-stack web applications from concept to production-ready state. Designed a unique visual identity for each project, tailoring the theme, typography and UI to each client's brand and audience.",
+    descriptionAr: "صمّمت وطوّرت تطبيقات ويب متكاملة بشكل مستقل من الفكرة حتى مرحلة الإنتاج. صمّمت هوية بصرية خاصة لكل مشروع، مع تكييف الألوان والخطوط والواجهة لتناسب علامة كل عميل وجمهوره.",
+    tech: ["Next.js", "Figma", "C# ASP.NET", "PostgreSQL", "MySQL", "Laravel"],
+    type: "full-time"
+  },
   {
     role: "Python / Web Developer",
     roleAr: "مطوّر Python",
@@ -91,18 +128,21 @@ export const experiences = [
     tech: ["C#", "ASP.NET", "MySQL", "HTML", "CSS"],
     type: "full-time"
   },
+  
+
   {
-    role: "Web Developer & UI/UX Designer",
-    roleAr: "مطوّر ومصمم UI/UX",
-    company: "Freelance",
-    companyAr: "عمل حر",
-    period: "January 2022 – Present",
-    periodAr: "يناير 2022 – حتى الآن",
-    description: "Independently designed and developed full-stack web applications from concept to production-ready state. Built a personal design system and reusable component library, ensuring consistency and efficiency across all projects.",
-    descriptionAr: "صمّمت وطوّرت تطبيقات ويب متكاملة بشكل مستقل من الفكرة حتى مرحلة الإنتاج. بنيت نظام تصميم خاص ومكتبة مكوّنات قابلة لإعادة الاستخدام لضمان الاتساق والكفاءة في جميع المشاريع.",
-    tech: ["Next.js", "Figma", "C# ASP.NET", "PostgreSQL", "MySQL", "Laravel"],
-    type: "full-time"
-  },
+    role: "Full Stack Developer Intern",
+    roleAr: "متدرّب مطوّر Full Stack",
+    company: "XpertBot",
+    companyAr: "XpertBot",
+    period: "June 2022 – September 2022",
+    periodAr: "يونيو 2022 – سبتمبر 2022",
+    description: "Designed and developed a full-stack restaurant menu web application from scratch using Laravel (back end) and Vue.js (front end). Implemented a dynamic content management system allowing restaurant owners to update menus, categories, and items in real time. Built and structured the back-end architecture, including database schema design, routing, and business logic, using Laravel's MVC framework. Used Git for version control, maintaining a clean commit history and an organized project structure throughout development.",
+    descriptionAr: "صمّمت وطوّرت من الصفر تطبيق ويب متكامل لقوائم المطاعم باستخدام Laravel للواجهة الخلفية و Vue.js للواجهة الأمامية. نفّذت نظام إدارة محتوى ديناميكي يتيح لأصحاب المطاعم تحديث القوائم والفئات والأصناف بشكل فوري. بنيت ونظّمت بنية الواجهة الخلفية، بما في ذلك تصميم قاعدة البيانات والتوجيه ومنطق العمل، باستخدام إطار MVC في Laravel. استخدمت Git لإدارة الإصدارات مع سجل commits واضح وهيكل مشروع منظّم طوال فترة التطوير.",
+    tech: ["Laravel", "Vue.js", "PHP", "MySQL", "Git"],
+    type: "part-time"
+},
+
 ];
 
 export const skillCategories = [

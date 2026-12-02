@@ -28,8 +28,8 @@ describe('i18n message files', () => {
   });
 
   it('has no empty strings except intentionally blank values', () => {
-    // work.*.plaque2 is blank on purpose (single-line plaque on the Frontend door).
-    const allowed = /^home\.work\.frontend\.plaque2$/;
+    // work.*.plaque2 is blank on purpose (single-line plaques on the Websites and Automation doors).
+    const allowed = /^home\.work\.(websites|automation)\.plaque2$/;
     const flat = (obj: Json, prefix = ''): [string, Json][] =>
       Array.isArray(obj)
         ? obj.flatMap((v, i) => flat(v, `${prefix}[${i}]`))

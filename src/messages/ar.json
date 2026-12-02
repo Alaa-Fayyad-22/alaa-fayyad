@@ -249,8 +249,7 @@
       "build": "أبني كـ",
       "roles": [
         "مطوّر Full-stack",
-        "مصمم UI/UX",
-        "بانٍ بـ Next.js"
+        "مطوّر REST APIs"
       ],
       "roleHint": "اضغط",
       "flipAria": "عرض الدور التالي",
@@ -270,23 +269,23 @@
       "title2": "وبانٍ واحد.",
       "intro": "مستوحاة من القناطر الثلاث في بيوت بيروت القديمة. اختر باباً وادخل.",
       "swipe": "← اسحب →",
-      "frontend": {
-        "title": "الواجهات الأمامية",
-        "plaque1": "FRONTEND",
+      "apis": {
+        "title": "APIs وتكاملات",
+        "plaque1": "APIs",
+        "plaque2": "وتكاملات",
+        "stack": "REST · Flask · Django"
+      },
+      "websites": {
+        "title": "مواقع",
+        "plaque1": "مواقع",
         "plaque2": "",
-        "stack": "React · Next.js · TypeScript"
+        "stack": "Next.js · React · TypeScript"
       },
-      "design": {
-        "title": "تصميم UI/UX",
-        "plaque1": "UI/UX",
-        "plaque2": "DESIGN",
-        "stack": "Figma · Design systems · RTL"
-      },
-      "backend": {
-        "title": "الخوادم والبيانات",
-        "plaque1": "BACKEND",
-        "plaque2": "& DATA",
-        "stack": "Node · Supabase · APIs"
+      "automation": {
+        "title": "أتمتة",
+        "plaque1": "أتمتة",
+        "plaque2": "",
+        "stack": "Python · Scraping · Data"
       }
     },
     "story": {
@@ -360,9 +359,15 @@
     "workPage": {
       "back": "رجوع للقناطر",
       "empty": "هالغرفة فاضية حالياً.",
-      "frontend": "الواجهات الأمامية",
-      "design": "تصميم UI/UX",
-      "backend": "الخوادم والبيانات"
+      "apis": "APIs وتكاملات",
+      "websites": "مواقع",
+      "automation": "أتمتة",
+      "websitesIntro": "مشاريع حيّة صمّمتها وبنيتها من البداية للنهاية.",
+      "projectsAria": "المشاريع",
+      "built": "ما بنيته",
+      "visit": "زيارة الموقع ↗",
+      "code": "الكود",
+      "newTab": "يفتح في تبويب جديد"
     }
   }
 }

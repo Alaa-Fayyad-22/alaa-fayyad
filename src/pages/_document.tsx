@@ -31,12 +31,7 @@ export default function Document() {
           img, video { max-width: 100%; display: block; }
           input, button, textarea, select { font: inherit; }
 
-          * {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-          }
+          
 
           html {
             /* No native scroll-behavior here on purpose: Lenis is the single

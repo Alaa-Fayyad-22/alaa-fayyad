@@ -44,6 +44,14 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  async redirects() {
+    // The work arches were renamed; keep the old room URLs working.
+    return [
+      { source: '/work/frontend', destination: '/work/apis', permanent: true },
+      { source: '/work/design', destination: '/work/websites', permanent: true },
+      { source: '/work/backend', destination: '/work/automation', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

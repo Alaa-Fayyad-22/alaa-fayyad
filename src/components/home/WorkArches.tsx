@@ -12,9 +12,9 @@ import { useReveal } from './useReveal';
 const ENTER_MS = 1000;
 
 const ARCHES = [
-  { slug: 'frontend', door: styles.doorBlue, mid: false },
-  { slug: 'design', door: styles.doorSage, mid: true },
-  { slug: 'backend', door: styles.doorRust, mid: false },
+  { slug: 'apis', door: styles.doorBlue, mid: false },
+  { slug: 'websites', door: styles.doorSage, mid: true },
+  { slug: 'automation', door: styles.doorRust, mid: false },
 ] as const;
 
 type Slug = (typeof ARCHES)[number]['slug'];

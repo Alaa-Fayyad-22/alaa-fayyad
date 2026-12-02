@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 const TZ = 'Asia/Beirut';
-const TICK_MS = 15_000;
+const TICK_MS = 1_000;
 
 export type BeirutClock = { time: string; date: string };
 
@@ -18,7 +18,7 @@ export function useBeirutClock(): BeirutClock {
     const tick = () => {
       const now = new Date();
       setClock({
-        time: now.toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }),
+        time: now.toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit' }),
         date: now.toLocaleDateString('en-GB', { timeZone: TZ, day: 'numeric', month: 'short', year: 'numeric' }),
       });
     };

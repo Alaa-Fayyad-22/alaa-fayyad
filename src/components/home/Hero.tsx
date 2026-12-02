@@ -67,7 +67,7 @@ export default function Hero() {
 
       <div className={cx(styles.wrap, styles.heroMain)}>
         <div className={styles.heroCopy}>
-          <span className={cx(styles.eyebrow, styles.eyebrowLive)}>{t.home.hero.eyebrow}</span>
+          {/* <span className={cx(styles.eyebrow, styles.eyebrowLive)}>{t.home.hero.eyebrow}</span> */}
           <h1 className={styles.heroTitle}>
             <span>{t.home.hero.greeting}</span>
             <br />
@@ -97,9 +97,9 @@ export default function Hero() {
               >
                 {roles[index]}
               </span>
-              <span className={styles.count}>
+              {/* <span className={styles.count}>
                 {String(index + 1).padStart(2, '0')} / {String(roles.length).padStart(2, '0')} · {t.home.hero.roleHint}
-              </span>
+              </span> */}
             </span>
           </button>
 
@@ -111,9 +111,9 @@ export default function Hero() {
             <Link href="/#work" className={styles.btn} onClick={goTo('work')}>
               {t.home.hero.seeWork}
             </Link>
-            <Link href="/classic" className={cx(styles.btn, styles.btnGhost)} title={t.home.hero.terminalTitle}>
+            {/* <Link href="/classic" className={cx(styles.btn, styles.btnGhost)} title={t.home.hero.terminalTitle}>
               {t.home.hero.terminal}
-            </Link>
+            </Link> */}
           </div>
         </div>
 
@@ -138,7 +138,7 @@ export default function Hero() {
               <span className={styles.ln}><span className={styles.kw}>const</span>{' alaa = {'}</span>
               <span className={styles.ln}>{'  based:  '}<span className={styles.str}>{'"Beirut, LB"'}</span>,</span>
               <span className={styles.ln}>{'  speaks: ['}<span className={styles.str}>{'"en"'}</span>, <span className={styles.str}>{'"ar"'}</span>],</span>
-              <span className={styles.ln}>{'  stack:  ['}<span className={styles.str}>{'"Next.js"'}</span>, <span className={styles.str}>{'"TS"'}</span>, <span className={styles.str}>{'"Supabase"'}</span>],</span>
+              <span className={styles.ln}>{'  stack:  ['}<span className={styles.str}>{'"Next.js"'}</span>, <span className={styles.str}>{'"Python"'}</span>, <span className={styles.str}>{'"C#"'}</span>],</span>
               <span className={styles.ln}>{'  craft:  ['}<span className={styles.str}>{'"code"'}</span>, <span className={styles.str}>{'"design"'}</span>],</span>
               <span className={styles.ln}>{'  status: '}<span className={styles.str}>{'"available"'}</span>,</span>
               <span className={styles.ln}>{'};'}</span>
@@ -158,9 +158,9 @@ export default function Hero() {
 
       <div className={styles.wrap}>
         <div className={styles.strip}>
-          <span>{t.home.hero.stripAvailable}</span>
-          <span>{t.home.hero.stripStack}</span>
-          <span>
+          <span >{t.home.hero.stripAvailable}</span>
+          <span className={styles.stripTags}>{t.home.hero.stripStack}</span>
+          <span className={styles.stripScroll}>
             {t.home.hero.stripScroll} <span className={styles.bob}>↓</span>
           </span>
         </div>

@@ -484,9 +484,9 @@ export default function LampCord() {
         />
       </div>
       <div className={styles.flash} ref={flashRef} aria-hidden="true" />
-      <span className={cx(styles.cordHint, hintGone && styles.cordHintGone)} aria-hidden="true">
+      {/* <span className={cx(styles.cordHint, hintGone && styles.cordHintGone)} aria-hidden="true">
         {t.home.cord.hint}
-      </span>
+      </span> */}
     </>
   );
 }

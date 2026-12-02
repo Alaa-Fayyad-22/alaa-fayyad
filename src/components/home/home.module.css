@@ -9,7 +9,6 @@
  * shared <html data-theme="light"> attribute is set (useTheme + the no-flash
  * script in _document.tsx own that attribute, so /classic and "/" agree).
  *
- * Specificity note: the global sheet sets `* { user-select: none }`. The home
  * root opts text, inputs and textareas back in (see "selection" below) without
  * touching that rule.
  */
@@ -90,12 +89,7 @@
   outline-offset: 3px;
 }
 
-/* ===== selection (opt back in to what the global user-select:none disables) ===== */
-.root :is(input, textarea, select, p, li, h1, h2, h3, pre, .selectable) {
-  -webkit-user-select: text;
-  -moz-user-select: text;
-  user-select: text;
-}
+
 
 .mono {
   font-family: var(--font-mono), 'JetBrains Mono', monospace;
@@ -397,6 +391,9 @@
   cursor: grab;
   pointer-events: auto;
   touch-action: none; /* so dragging on phones doesn't scroll the page */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent; /* no grey flash on tap (mobile) */
 }
 .handle:active {
   cursor: grabbing;
@@ -504,10 +501,11 @@
   position: relative;
   display: block;
   min-width: min(520px, 82vw);
-  padding: 30px 36px 26px;
+  padding: 28px 36px;
   border-radius: 14px;
   background: #f2eee8;
   color: #161413;
+  text-align: center;
   box-shadow: 0 6px 0 #d9d2c8, 0 12px 0 #bfb7ac, 0 30px 60px rgba(0, 0, 0, 0.4);
   perspective: 800px;
 }
@@ -525,7 +523,7 @@
   font-size: clamp(36px, 5vw, 64px);
   font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.05;
+  line-height: 1;
   transform-origin: 50% 0;
 }
 .root[data-lang='ar'] .role {
@@ -715,14 +713,44 @@
   position: relative;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px 32px;
   padding-block: 18px 28px;
   border-top: 1px solid var(--line);
   font: 600 12px var(--font-mono), 'JetBrains Mono', monospace;
   letter-spacing: 0.12em;
   color: var(--muted);
 }
+
+/* "Available for work" with the teal live dot */
+.stripLive {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+.stripLive::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 20%, transparent);
+}
+
+/* the stack, in its own outlined pill */
+.stripTags {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+/* "Scroll to explore" stays at the far end */
+.stripScroll {
+  margin-inline-start: auto;
+}
+
 .bob {
   animation: bob 1.8s ease-in-out infinite;
   display: inline-block;
@@ -1547,6 +1575,171 @@
   color: var(--muted);
 }
 
+/* ===== /work/websites: the lit room with the project rows ===== */
+.workRoom {
+  position: relative;
+  isolation: isolate; /* keeps the z-index:-1 glow above .root's background */
+  justify-content: flex-start;
+  min-height: 0;
+}
+/* the warm light from behind the doors, now that we're inside */
+.roomGlow {
+  position: absolute;
+  z-index: -1;
+  top: -78px;
+  left: 50%;
+  width: 100vw; /* .root clips overflow-x, so this never adds a scrollbar */
+  height: 640px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 70% at 50% 0, rgba(255, 214, 160, 0.22), rgba(214, 140, 80, 0.1) 45%, transparent 75%),
+    radial-gradient(ellipse 90% 60% at 50% 0, var(--glow-a), transparent 70%);
+  opacity: 0.9;
+}
+:global([data-theme='light']) .roomGlow {
+  opacity: 0.6;
+}
+.pList {
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+  margin-top: 72px;
+}
+.pRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+.pRowFlip .pShot {
+  order: 2;
+}
+/* browser-frame mockup (shares .edDot with the hero editor) */
+.pShot {
+  min-width: 0;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+.pBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  direction: ltr;
+}
+.pUrl {
+  flex: 1;
+  min-width: 0;
+  margin-left: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* the screen area of the browser frame: always 16:10 */
+.pView {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+
+/* screenshot: full width, top first, never cut on the sides */
+.pImg {
+  object-fit: cover;
+  object-position: top center;
+  transition: object-position 4s ease-in-out;
+}
+
+
+
+.pBody {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.pMeta {
+  font-size: 13px;
+  color: var(--muted);
+  direction: ltr;
+  align-self: flex-start;
+}
+.pTitle {
+  margin: 0;
+  font-size: clamp(36px, 4.6vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.root[data-lang='ar'] .pTitle {
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+.pDesc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--soft);
+}
+.pBuilt {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--copper);
+}
+.pBuilt p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.pBuiltLabel {
+  font-size: 12px;
+  color: var(--kw);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.pTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pTags li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--soft);
+}
+/* .btnPrimary reserves room for an arrow circle; these have none */
+.pBtn,
+.btnPrimary.pBtn {
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+.pBtn:hover {
+  background: var(--surface);
+}
+.btnPrimary.pBtn:hover {
+  background: var(--text);
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 900px) {
   .wrap {
@@ -1623,6 +1816,18 @@
   .fgrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* /work/websites: stack the rows, screenshot first */
+  .pList {
+    gap: 80px;
+    margin-top: 48px;
+  }
+  .pRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .pRowFlip .pShot {
+    order: 0;
+  }
 }
 /* phones: the arches become a centred scroll-snap row */
 @media (max-width: 700px) {
@@ -1664,5 +1869,10 @@
   .root[data-ready='true'] .rv {
     opacity: 1;
     transform: none;
+  }
+  /* no screenshot pan: stay on the top of the page */
+  .pRow:hover .pImg,
+  .pRow:focus-within .pImg {
+    object-position: 50% 0;
   }
 }

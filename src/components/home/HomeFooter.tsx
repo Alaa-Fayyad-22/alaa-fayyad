@@ -31,15 +31,14 @@ export default function HomeFooter({ onHome = true }: { onHome?: boolean }) {
         </div>
         <nav className={styles.fcol} aria-label={f.ariaWork}>
           <span className={styles.fh}>{f.workHeading}</span>
-          <Link href="/work/frontend">{t.home.workPage.frontend}</Link>
-          <Link href="/work/design">{t.home.workPage.design}</Link>
-          <Link href="/work/backend">{t.home.workPage.backend}</Link>
+          <Link href="/work/apis">{t.home.workPage.apis}</Link>
+          <Link href="/work/websites">{t.home.workPage.websites}</Link>
+          <Link href="/work/automation">{t.home.workPage.automation}</Link>
         </nav>
         <nav className={styles.fcol} aria-label={f.ariaNavigate}>
           <span className={styles.fh}>{f.navHeading}</span>
           <Link href="/#home" onClick={scrollTo('top')}>{f.home}</Link>
           <Link href="/#story" onClick={scrollTo('story')}>{f.story}</Link>
-          <Link href="/classic">{f.terminal}</Link>
         </nav>
         <div className={styles.fcol}>
           <span className={styles.fh}>{f.statusHeading}</span>
