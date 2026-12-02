@@ -20,11 +20,16 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-mono',
 });
 
+// Not preloaded: Cairo is only used once the visitor switches to Arabic, but a
+// preload would fetch both of its files (~108 KB) on every English page load,
+// competing with the three fonts the first screen actually paints with. It
+// still loads on demand as soon as Arabic text is rendered.
 const cairo = Cairo({
   subsets: ['arabic', 'latin'],
   weight: ['300', '400', '500', '600', '700', '800'],
   display: 'swap',
   variable: '--font-arabic',
+  preload: false,
 });
 
 // Display face for the redesigned homepage (components/home). Variable font so

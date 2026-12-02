@@ -3,8 +3,7 @@ import HomePage from '../components/home/HomePage';
 import { useTranslation } from '../hooks/useTranslation';
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, OG_IMAGE } from '../lib/site';
 import { buildJsonLd } from '../lib/jsonLd';
-import { Analytics } from "@vercel/analytics/next"
-import { SpeedInsights } from "@vercel/speed-insights/next"
+import VercelInsights from '../components/VercelInsights';
 
 /**
  * Homepage — the redesign (components/home). The IDE-workspace design that used
@@ -59,8 +58,7 @@ export default function Home() {
 
       <HomePage />
 
-      <Analytics/>
-      <SpeedInsights/>
+      <VercelInsights />
     </>
   );
 }

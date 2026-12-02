@@ -41,6 +41,21 @@ describe('Legal modals', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
+  it('does not build a date formatter until a modal is opened', async () => {
+    // The first Intl.DateTimeFormat construction loads locale data; it used to
+    // run on every render of the footer and was the costliest call while the
+    // homepage hydrated.
+    const spy = jest.spyOn(Intl, 'DateTimeFormat');
+    try {
+      render(<Legal />);
+      expect(spy).not.toHaveBeenCalled();
+      await userEvent.setup().click(screen.getByRole('button', { name: 'Privacy Policy' }));
+      expect(spy).toHaveBeenCalled();
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
   it('exposes the correct dialog semantics', async () => {
     await openPrivacy();
     const dialog = screen.getByRole('dialog');

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useEffect, useCallback, useSyncExternalStore } from 'react';
 import en from '../messages/en.json';
 import ar from '../messages/ar.json';
 
@@ -14,24 +14,30 @@ function notifyAll() {
   listeners.forEach(fn => fn());
 }
 
+function subscribe(fn: () => void) {
+  listeners.add(fn);
+  return () => { listeners.delete(fn); };
+}
+
+const getSnapshot = () => globalLocale;
+// The server always renders English. Hydration uses this snapshot, so a part of
+// the page that hydrates late (inside a <Suspense> boundary) still matches the
+// server HTML even if the saved locale was already applied elsewhere; React
+// then re-renders it with the client snapshot.
+const getServerSnapshot = (): Locale => 'en';
+
 export function useTranslation() {
-  const [locale, setLocaleState] = useState<Locale>(globalLocale);
+  const locale = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
-    // Read from localStorage on first mount
+    // Read the saved locale from localStorage on mount.
     try {
       const saved = localStorage.getItem('lang') as Locale | null;
-      if (saved === 'ar' || saved === 'en') {
+      if ((saved === 'ar' || saved === 'en') && saved !== globalLocale) {
         globalLocale = saved;
-        setLocaleState(saved);
         notifyAll();
       }
     } catch {}
-
-    // Subscribe to global changes
-    const update = () => setLocaleState(globalLocale);
-    listeners.add(update);
-    return () => { listeners.delete(update); };
   }, []);
 
   const toggleLocale = useCallback(() => {

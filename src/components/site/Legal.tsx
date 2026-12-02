@@ -19,10 +19,13 @@ function formatUpdated(locale: string) {
   }).format(new Date(`${LAST_UPDATED}T00:00:00Z`));
 }
 
-function DocBody({ doc, updatedLabel, updated }: { doc: Doc; updatedLabel: string; updated: string }) {
+// Formatted only here, i.e. only once a modal is actually open: the first
+// Intl.DateTimeFormat construction loads ICU locale data and was the single
+// most expensive script call during the homepage's hydration.
+function DocBody({ doc, updatedLabel, locale }: { doc: Doc; updatedLabel: string; locale: string }) {
   return (
     <>
-      <p className="legal-updated">{updatedLabel}: {updated}</p>
+      <p className="legal-updated">{updatedLabel}: {formatUpdated(locale)}</p>
       <p className="legal-intro">{doc.intro}</p>
 
       {doc.sections.map((s, i) => (
@@ -43,7 +46,6 @@ function DocBody({ doc, updatedLabel, updated }: { doc: Doc; updatedLabel: strin
 export default function Legal() {
   const { t, locale, isRTL } = useTranslation();
   const [open, setOpen] = useState<null | 'privacy' | 'terms'>(null);
-  const updated = formatUpdated(locale);
   const legal = t.legal;
 
   return (
@@ -68,7 +70,7 @@ export default function Legal() {
         isRTL={isRTL}
         closeLabel={legal.close}
       >
-        <DocBody doc={legal.privacy} updatedLabel={legal.updated} updated={updated} />
+        <DocBody doc={legal.privacy} updatedLabel={legal.updated} locale={locale} />
       </Modal>
 
       <Modal
@@ -79,7 +81,7 @@ export default function Legal() {
         isRTL={isRTL}
         closeLabel={legal.close}
       >
-        <DocBody doc={legal.terms} updatedLabel={legal.updated} updated={updated} />
+        <DocBody doc={legal.terms} updatedLabel={legal.updated} locale={locale} />
       </Modal>
     </>
   );

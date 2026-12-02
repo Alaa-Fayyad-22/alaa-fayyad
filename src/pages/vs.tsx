@@ -4,8 +4,7 @@ import WorkspaceShell from '../components/workspace/WorkspaceShell';
 import { useTranslation } from '../hooks/useTranslation';
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, OG_IMAGE } from '../lib/site';
 import { buildJsonLd } from '../lib/jsonLd';
-import { Analytics } from "@vercel/analytics/next"
-import { SpeedInsights } from "@vercel/speed-insights/next"
+import VercelInsights from '../components/VercelInsights';
 
 /**
  * The "portfolio.workspace" IDE design, served at `/vs`. It used to be the
@@ -70,8 +69,7 @@ export default function Vs() {
         <WorkspaceShell />
       </main>
 
-      <Analytics/>
-      <SpeedInsights/>
+      <VercelInsights />
     </>
   );
 }

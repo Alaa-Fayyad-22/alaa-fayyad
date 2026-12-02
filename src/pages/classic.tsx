@@ -15,15 +15,15 @@ import Footer from '../components/Footer';
 import { useTranslation } from '../hooks/useTranslation';
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, OG_IMAGE } from '../lib/site';
 import { buildJsonLd } from '../lib/jsonLd';
-import { Analytics } from "@vercel/analytics/next"
-import { SpeedInsights } from "@vercel/speed-insights/next"
+import VercelInsights from '../components/VercelInsights';
+import { CLASSIC_CSS } from '../components/site/classicStyles';
 
 /**
  * The original terminal-style design, preserved verbatim at `/classic`. The
  * homepage (`/`) is now the IDE-workspace design; this route keeps the old one
  * working standalone (its own BootOverlay, SmoothScroll, SiteNav, five
- * ScreenFrame sections and Footer, backed by the global stylesheet in
- * _document.tsx).
+ * ScreenFrame sections and Footer). Its stylesheet is rendered below from
+ * classicStyles.ts, on top of the site-wide base styles in _document.tsx.
  */
 export default function Classic() {
   const { t, isRTL, locale } = useTranslation();
@@ -76,6 +76,10 @@ export default function Classic() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()).replace(/</g, '\\u003c') }}
         />
+
+        {/* This design's own stylesheet: only /classic needs it, so it is no
+            longer inlined into every page by _document.tsx. */}
+        <style key="classic-css" dangerouslySetInnerHTML={{ __html: CLASSIC_CSS }} />
       </Head>
 
       {!booted && <BootOverlay onDone={() => setBooted(true)} />}
@@ -121,8 +125,7 @@ export default function Classic() {
         </Link>
       </div>
 
-      <Analytics/>
-      <SpeedInsights/>
+      <VercelInsights />
     </>
   );
 }
