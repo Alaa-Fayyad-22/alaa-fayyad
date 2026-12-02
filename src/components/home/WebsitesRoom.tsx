@@ -93,7 +93,7 @@ function ProjectRow({ p, index }: { p: Project; index: number }) {
               {w.visit}
             </a>
           )}
-          {p.github && (
+          {/* {p.github && (
             <a
               href={p.github}
               target="_blank"
@@ -104,7 +104,7 @@ function ProjectRow({ p, index }: { p: Project; index: number }) {
             >
               {w.code}
             </a>
-          )}
+          )} */}
         </div>
       </div>
     </article>
