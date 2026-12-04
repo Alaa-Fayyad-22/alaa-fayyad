@@ -21,7 +21,7 @@ export default function Home() {
         <meta name="author" content={SITE_NAME} />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#161413" />
-        <link rel="canonical" href={SITE_URL} />
+        <link rel="canonical" href={`${SITE_URL}/`} />
         <link rel="icon" href="/favicon.png" style={{ borderRadius: '100%' }} />
         <link rel="apple-touch-icon" href="/favicon.png" />
         <link rel="manifest" href="/manifest.json" />
@@ -29,7 +29,7 @@ export default function Home() {
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={SITE_NAME} />
-        <meta property="og:url" content={SITE_URL} />
+        <meta property="og:url" content={`${SITE_URL}/`} />
         <meta property="og:title" content={SITE_TITLE} />
         <meta property="og:description" content={SITE_DESCRIPTION} />
         {/* The locale is toggled client-side on one URL, so the active locale is

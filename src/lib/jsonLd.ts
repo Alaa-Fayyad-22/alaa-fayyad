@@ -39,9 +39,10 @@ function personNode() {
 }
 
 /** A live project. WebSite is a CreativeWork subtype, so every property here is valid. */
+/** A live project, as a creative work authored by the Person. */
 function projectNode(p: Project) {
   return {
-    '@type': 'WebSite',
+    '@type': 'CreativeWork',
     '@id': projectId(p),
     name: p.title,
     alternateName: p.titleAr,
@@ -57,11 +58,12 @@ function projectNode(p: Project) {
 
 /** Homepage (and /classic, /vs): Person + this site + the projects. */
 export function buildJsonLd() {
-  const website = {
+    const website = {
     '@type': 'WebSite',
     '@id': SITE_ID,
-    url: SITE_URL,
-    name: SITE_TITLE,
+    url: `${SITE_URL}/`,
+    name: SITE_NAME,
+    alternateName: ['Alaa Fayyad Portfolio', 'علاء فياض'],
     description: SITE_DESCRIPTION,
     inLanguage: ['en', 'ar'],
     author: { '@id': PERSON_ID },

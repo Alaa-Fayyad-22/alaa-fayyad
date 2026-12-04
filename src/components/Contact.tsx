@@ -68,8 +68,8 @@ export default function Contact({ bare = false }: { bare?: boolean } = {}) {
   };
 
   const projectTypes = isRTL
-    ? ['موقع ويب','تطبيق موبايل','لوحة تحكم','متجر إلكتروني','تصميم UI/UX','أخرى']
-    : ['Web App','Mobile App','Dashboard','E-commerce','UI/UX Design','Other'];
+    ? ['موقع ويب','تطبيق موبايل','لوحة تحكم','متجر إلكتروني','تصميم UI/UX',  'أتمتة وسكربتات', 'أخرى']
+    : ['Web App','Mobile App','Dashboard','E-commerce','UI/UX Design','Automation & Scripts', 'Other'];
 
   const budgets = isRTL
     ?  ['أقل من $200', '$200 - $300', '$400 - $800', '$800 - $1,000', '$1,000+']

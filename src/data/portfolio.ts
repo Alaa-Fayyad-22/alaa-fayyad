@@ -92,8 +92,8 @@ export const projects: Project[] = [
 export const experiences = [
 
   {
-    role: "Web Developer & UI/UX Designer",
-    roleAr: "مطوّر ومصمم UI/UX",
+    role: "Web & Automation Developer",
+    roleAr: "مطوّر ويب وأتمتة",
     company: "Freelance",
     companyAr: "عمل حر",
     period: "January 2025 – Present",
