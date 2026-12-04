@@ -72,8 +72,8 @@ export default function Contact({ bare = false }: { bare?: boolean } = {}) {
     : ['Web App','Mobile App','Dashboard','E-commerce','UI/UX Design','Automation & Scripts', 'Other'];
 
   const budgets = isRTL
-    ?  ['أقل من $200', '$200 - $300', '$400 - $800', '$800 - $1,000', '$1,000+']
-    : ['Under $200', '$200 - $300', '$400 - $800', '$800 - $1,000', '$1,000+'];
+    ? ['أقل من $200', '$200 - $400', '$400 - $800', '$800 - $1,000', '$1,000+']
+    : ['Under $200', '$200 - $400', '$400 - $800', '$800 - $1,000', '$1,000+'];
 
   const timelines = isRTL
     ? ['أقل من 3 أسابيع','شهر','1-3 أشهر','3-6 أشهر','مرن']
